@@ -1,0 +1,78 @@
+{
+  "enabled": true,
+  "eligible_fleet": 312693,
+  "adoption": {
+    "2025": 0.0,
+    "2030": 0.2,
+    "2035": 0.35
+  },
+  "battery_kwh": 26.9,
+  "annual_km": 15507.5,
+  "kwh_per_km": 0.1736,
+  "mode": "v2g",
+  "participation": 0.5,
+  "injection_location": "both",
+  "home_charger_kw": 7.4,
+  "work_charger_kw": 10.0,
+  "home_access": 0.9,
+  "work_access": 0.2,
+  "charge_efficiency": 0.9,
+  "discharge_efficiency": 0.9,
+  "soc_min": 0.2,
+  "soc_max": 0.9,
+  "initial_soc": 0.6,
+  "departure_soc": 0.6,
+  "degradation_eur_per_mwh_grid_discharge": 10.0,
+  "home_hours": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "work_hours": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "driving_hours": [
+    7,
+    8,
+    16,
+    17
+  ],
+  "uncontrolled_charge_hours": [
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "departure_check_hour": 6,
+  "participation_sweep": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "evidence_status": "Fleet and technical assumptions from Meha et al. (2024); access assumptions borrowed from Owens et al. (2022). Hourly patterns, efficiency, SOC and EUR degradation rate are author assumptions, not measured Kosovo data.",
+  "sources": {
+    "fleet": "Meha et al. (2024), Energy for Sustainable Development 82, 101523, Table 3; historical 2015 fleet held constant, not a forecast.",
+    "v2g": "Owens et al. (2022), Energy Advances 1, 984\u2013998, DOI 10.1039/D2YA00204C; methodology and 90%/20% charger access.",
+    "cost": "10 EUR/MWh exported: illustrative sensitivity parameter, not a Kosovo tariff or a conversion of the paper's 9.5 USD(2019)/MWh.",
+    "profiles": "Repeated local-clock day, uniform driving split across four commuting hours; no weekday/weekend, temperature or travel stochasticity. Aggregated energy pooling may overestimate flexibility."
+  }
+}

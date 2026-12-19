@@ -1,0 +1,136 @@
+{
+  "n_simulations": 100,
+  "default_horizon": "annual",
+  "annual_hours": 8760,
+  "annual_sampling": {
+    "resource_block_hours": 168,
+    "last_block_hours": 24,
+    "hourly_states": "AR(1) resources and Markov outages continue across all week and month boundaries",
+    "prices": "one fuel and one trade-price draw per annual realization; carbon price fixed",
+    "ev": "365 daily mobility draws; one home/work access multiplier per annual realization",
+    "thermal_policy": "endogenous commitment throughout annual runs; summer all-online rule applies only to separate deterministic summer diagnostics",
+    "evidence": "Illustrative full-year perturbations of the existing source chronology; not sampled historical weather years or calibrated annual risk",
+    "seed_namespace": 1001
+  },
+  "random_seed": 42,
+  "seasons": {
+    "winter": 1,
+    "summer": 7
+  },
+  "start_day": 1,
+  "days": 7,
+  "evidence_status": "Illustrative sensitivity assumptions, not calibrated Kosovo probability distributions.",
+  "resource_order": [
+    "demand",
+    "wind",
+    "solar",
+    "hydro"
+  ],
+  "weekly_log_sigma": [
+    0.025,
+    0.15,
+    0.12,
+    0.2
+  ],
+  "hourly_log_sigma": [
+    0.015,
+    0.12,
+    0.1,
+    0.04
+  ],
+  "hourly_ar1_rho": 0.9,
+  "latent_correlation": [
+    [
+      1.0,
+      -0.15,
+      -0.1,
+      0.1
+    ],
+    [
+      -0.15,
+      1.0,
+      -0.25,
+      0.15
+    ],
+    [
+      -0.1,
+      -0.25,
+      1.0,
+      -0.1
+    ],
+    [
+      0.1,
+      0.15,
+      -0.1,
+      1.0
+    ]
+  ],
+  "multiplier_bounds": [
+    [
+      0.8,
+      1.2
+    ],
+    [
+      0.4,
+      1.6
+    ],
+    [
+      0.4,
+      1.6
+    ],
+    [
+      0.4,
+      1.6
+    ]
+  ],
+  "thermal_forced_outage_rate": 0.05,
+  "thermal_mean_repair_hours": 24.0,
+  "interface_derated_fraction_of_time": 0.03,
+  "interface_mean_repair_hours": 12.0,
+  "interface_derated_multiplier": 0.5,
+  "interface_weekly_availability_range": [
+    0.8,
+    1.0
+  ],
+  "fuel_price_log_sigma": 0.2,
+  "trade_price_log_sigma": 0.15,
+  "carbon_price_triangular_eur_per_t": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "cost_mip_gap": 0.001,
+  "notes": {
+    "carbon": "Carbon price is no longer sampled: every draw uses 0 EUR/t, the main-case assumption. Carbon price enters as separate deterministic scenarios (data/economics/assumptions.json, carbon_price_scenarios_eur_per_t). Sampling it mixed two cost regimes in one distribution.",
+    "chronology": "Default annual: full 8760-hour source chronology with 168-hour resource shocks and continuous hourly AR(1) states. Legacy explicit weekly modes sample January/July separately. Not historical multi-weather-year sampling.",
+    "dependence": "Weather latent correlation retained. Additional illustrative import derating in high-demand low-wind hours; independent thermal outage chains. No claim of calibrated regional scarcity probability.",
+    "outages": "Independent two-state hourly Markov chains per thermal unit, initialized in the stationary distribution. Shared unit draws across scenarios; retired units stay absent.",
+    "interface": "A single aggregate import/export interface. Derating is not a six-line outage model or a measured NTC forecast.",
+    "storage": "Original fixed, lossless BESS/PSHP schedule, recomputed from sampled PV availability. EV batteries have explicit losses and terminal energy.",
+    "interpretation": "Perfect-foresight sensitivity optimization per realization. Annual totals come directly from full-year solves, never scaled weeks. Illustrative distributions, not calibrated annual adequacy probabilities.",
+    "EV": "Default annual: 365 daily mobility draws and annual realization-level access multipliers, paired across years. Legacy weekly mode uses seven days. Not calibrated travel distributions."
+  },
+  "scenario_years": [
+    2025,
+    2030,
+    2035
+  ],
+  "ev_uncertainty": {
+    "daily_driving_log_sigma": 0.1,
+    "driving_multiplier_bounds": [
+      0.75,
+      1.25
+    ],
+    "max_clock_shift_hours": 1,
+    "access_multiplier_range": [
+      0.85,
+      1.0
+    ]
+  },
+  "regional_scarcity": {
+    "enabled": true,
+    "demand_multiplier_threshold": 1.02,
+    "wind_multiplier_threshold": 0.85,
+    "interface_multiplier": 0.7
+  }
+}

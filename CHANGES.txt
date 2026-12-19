@@ -1,0 +1,111 @@
+PypsaKS10_code - changes of 9 December 2026 (test copy, Monte Carlo N=5)
+
+1. Lignite units (data/operation.json, src/operation.py)
+   Start-up cost 132.7 EUR per MW and start, minimum up and down time 6 h, ramp limit 60% of nominal per hour.
+   Sources: NREL (Kumar et al. 2012) Tables 1-1 and 1-3; DIW Data Documentation 68, Tables 26-27; Agora (2017).
+   Minimum loads unchanged (A 50 MW, B 80 MW).
+2. Objective (data/economics/assumptions.json: main_objective)
+   Main cases: unserved demand first, then least cost. "renewable_priority" restores the earlier order.
+3. Carbon price
+   No longer a random draw (data/uncertainty/monte_carlo.json). Scenario cases at 40 and 75 EUR/t for
+   2025, 2030, 2035 -> outputs/.../carbon_scenarios/.
+4. Total system cost (src/system_cost.py)
+   Annualised investment and fixed O&M added to every case summary; cost per tonne of CO2 avoided in
+   carbon_scenarios/system_cost_and_abatement.csv.
+5. 2025 validation (src/validation_2025.py, data/validation/)
+   One 2025 case with unit availability reconstructed from ERO Annual Report 2025 (Tab. 6.6, 6.9)
+   -> outputs/.../validation_2025/ (model vs ERO vs measured hourly lignite).
+6. Server use (pypsaks10.py, parallel_runtime.py, src/adaptive_queue.py)
+   On 48+ threads: 28 cases at once, 2 solver threads each, lower memory reserve per case.
+   TEST_DRAWS = 5 at the top of pypsaks10.py.
+Not changed: import limit 1,000 MW; unit minimum loads; weather inputs (2025 measured year).
+Cases in the N=5 test: 9 main + 4 charging + 24 participation + 6 carbon + 1 validation + 10 Monte Carlo = 54.
+
+Figures (decided 9 Dec, evening)
+- main_figures: 03_seasonal_renewables is replaced by 03_annual_lignite_operation (full-year lignite heat map,
+  2025/2030/2035, viridis colours, no monthly panel). All other figures are drawn as before.
+- The improved_figures folder is no longer written.
+- data/sources: parameter_sources.csv, references.csv and figure_sources.csv updated for the new thermal parameters,
+  ERO validation data, KOSTT Business Plan 2025, NREL (2012), Agora (2017) and Renewables.ninja.
+
+Load-following cost (9 Dec, late)
+- data/operation.json: load_following_cost per lignite unit, 1.73-2.20 EUR per MW of hourly output change
+  (NREL 2012, Table 1-1: 3.34 USD per MW capacity per load-following cycle).
+- src/operation.py: add_load_following_cost adds the cost to the objective; start and stop hours are excluded.
+- src/economics.py: new columns Load_Following_Cost_EUR (hourly) and Load_Following_Cost_MEUR (summary).
+- One-week tests: same lignite energy, large output swings fall (2025 summer 389 -> 43, 2030 summer 207 -> 83,
+  2035 winter 99 -> 56).
+
+10 Dec - after the first server test (stopped after 5.5 h: out of memory, full-year cases not converging)
+- Full-year cases are now solved as a chain of weekly windows (src/rolling_horizon.py; setting
+  data/operation.json "annual_horizon": 7 days kept, 1 day look-ahead). One-week cases are unchanged.
+  State carried between windows: storage and EV energy, lignite unit output, hours on/off; the monthly
+  export budget is shared over the windows.
+- Load-following cost is also charged across the window boundary and reported from the dispatch.
+- pypsaks10.py: F5 continues an unfinished run of the same code automatically (finished cases kept) and
+  restarts a failed stage up to 3 times. Passing options by hand switches this off.
+
+12 Dec - MAIN CODE (after the successful N=5 test on RIZANA: 54 cases, 37 minutes, all checks passed)
+- pypsaks10.py: 1,000 Monte Carlo draws per year (2,044 cases). Server: 56 cases at once, 1 solver thread each;
+  memory limits set from the measured test (about 1.4 GiB per full-year case).
+- A failed case no longer stops the study: the others continue and it is tried once more at the end. No case is
+  dropped; a case that fails twice stops the run with its name.
+- Automatic continue: the run restarts by itself for as long as each restart finishes new cases, and stops after
+  3 restarts in a row without progress.
+- start_main_run.sh / run_status.sh: run in the background, independent of Spyder and the remote desktop session.
+  Draws in steps without editing code: bash start_main_run.sh 250, later bash start_main_run.sh 1000.
+- Progress line now shows cases left and an estimated finish time.
+- Weekly-window working files are removed after each successful full-year case (KOSOVO_KEEP_WINDOW_FILES=1 keeps them).
+- figure_previews/: a small copy of every figure that opens in any viewer; the 600 dpi originals are unchanged.
+- Figures: the 3 h/year line is removed from the outcome distributions; mean labels sit beside the boxes; an input
+  held constant in the Monte Carlo (the carbon price) is left out of the Spearman figure; convergence bands do not
+  go below zero.
+
+15 Dec - CORRECTION after the main run (2,029 of 2,044 cases accepted; 15 Monte Carlo draws rejected by the
+model's own check "import and export in the same hour")
+Cause, reproduced on draw 754 of 2035: in one weekly window the discarded look-ahead day had 536 MWh of unserved
+energy. Its penalty (10,000 EUR/MWh) stayed in the objective of the cost step and inflated the 0.1 % relative gap
+to thousands of EUR, so a wasteful solution was accepted.
+- src/economics.py: the cost step minimizes operating cost alone; unserved energy is already fixed by the first
+  step and its penalty is added back to the reported total.
+- src/economics.py, src/rolling_horizon.py: in a weekly window, unserved energy in the kept days is minimized
+  first; a shortage that exists only in the look-ahead day can no longer be moved into kept days.
+- Continuing the same run with corrected code is possible only on an explicit request naming the run
+  (KOSOVO_ACCEPT_CODE_CHANGE=<run folder>). The change is recorded in <run>/reviewed_code_change.json.
+  Finished cases without unserved energy in any solved period pose the identical problem and are kept; finished
+  cases with one are solved again and keep their earlier summary as result_before_correction.json.
+- check_correction.py counts, read-only, how many cases a continued run will solve.
+Test: draw 754 of 2035 passes; cost 92.414 MEUR against 92.447 before; unserved energy 0 in both.
+
+16 December 2026 - continuing a run after a recorded correction
+- src/shared_queue.py: the participation study record of the earlier code is
+  accepted when the run holds the recorded correction (reviewed_code_change.json);
+  without that record it is refused as before.
+- src/shared_queue.py: a finished case that the correction can have changed goes
+  back to the worker queue (it was otherwise solved one at a time by the main
+  process). The log prints how many cases are kept and how many are solved.
+
+17 December 2026 - import and export in the same hour
+- Cause found in the continued run: about 2.5 % of 2035 cases were still
+  rejected by the check on simultaneous import and export. The solver accepts a
+  cost within 0.1 % of the best bound; in a week with very large imports that
+  margin is several thousand EUR, enough to leave hundreds of MWh of import and
+  export in the same hour (each MWh loses only the buy/sell spread).
+- src/economics.py: after the cost step, import and export in the same hour are
+  cancelled against each other (net_simultaneous_trade). The net exchange is
+  unchanged, every constraint stays satisfied and the cost falls, so the result
+  is a feasible solution at least as good as the solver's. Solutions without
+  simultaneous trade are returned unchanged. Each case records the cancelled
+  energy and the saving in solver_audit.json.
+- Continuing a run: start with KOSOVO_CODE_CHANGE_KEEPS_FINISHED=1 so that cases
+  accepted by the 15 December code are kept (this change cannot alter them);
+  cases of the original code with a shortage are still solved again.
+
+
+18 December 2026 - PypsaKS (clean copy for publication)
+   Main file renamed pypsaks10.py -> pypsaks.py. Removed: original_engine/, tests/, main.py, pypsa1000.py,
+   check_correction.py, compare_gap_profiles.py, resume_last_run.py, validate_last_run.py, the Windows install
+   file, python_environment.txt (a path on one server), and input files the study does not read (separate
+   series already contained in data/raw/Kosovo_inputs_2025.xlsx, network and map files, cost catalogues).
+   worker.py and run_all.py: the unused earlier-engine stage was removed. No model, input or setting changed.
+   Check: 30 seasonal cases solved before and after give identical results in every reported field.

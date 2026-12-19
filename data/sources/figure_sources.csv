@@ -1,0 +1,10 @@
+Figure,Sources
+03_scenario_comparison,"load, ENTSO-E Transparency Platform 2025; capacities, Kosovo Energy Strategy 2022-2031 and KOSTT Transmission Development Plan 2026-2030; trade prices, ERO Annual Report 2025; cost data, PyPSA technology-data and Danish Energy Agency catalogues; EV data, Meha et al. (2024)."
+01_outcome_distributions,"load, ENTSO-E Transparency Platform 2025; capacities, Kosovo Energy Strategy 2022-2031 and KOSTT Transmission Development Plan 2026-2030; trade prices, ERO Annual Report 2025; perturbation ranges are study assumptions."
+02_seasonal_dispatch,"load, ENTSO-E Transparency Platform 2025; wind and hydro, measured hourly series; solar, supplied availability profile; capacities, Kosovo Energy Strategy 2022-2031 and KOSTT Transmission Development Plan 2026-2030."
+08_thermal_unit_operation,"load, ENTSO-E Transparency Platform 2025; start-up cost, NREL (2012); ramp and minimum up/down times, DIW Data Documentation 68 (2013); retirement sequence, Kosovo Energy Strategy 2022-2031."
+20_daily_profiles_all_participation,"EV fleet and vehicle data, Meha et al. (2024); charger access, Owens et al. (2022); daily mobility pattern is a study assumption."
+renewables,"wind and hydro, measured hourly series; solar, supplied availability profile; capacities, Kosovo Energy Strategy 2022-2031 and KOSTT Transmission Development Plan 2026-2030; perturbation ranges are study assumptions."
+31_input_outcome_associations,"load, ENTSO-E Transparency Platform 2025; trade prices, ERO Annual Report 2025; perturbation ranges are study assumptions."
+convergence,model results of this study; inputs as listed in data/sources/parameter_sources.csv.
+03_annual_lignite_operation,"load, ENTSO-E Transparency Platform 2025; capacities, Kosovo Energy Strategy 2022-2031 and KOSTT Transmission Development Plan 2026-2030; dispatch from this study's optimization."

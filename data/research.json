@@ -1,0 +1,8 @@
+{
+  "economics": "data/economics/assumptions.json",
+  "operation": "data/operation.json",
+  "ev": "data/ev/ev_v2g.json",
+  "uncertainty": "data/uncertainty/monte_carlo.json",
+  "frontier": [],
+  "frontier_notes": "Add named cases with import_energy_cap_mwh and/or emissions_cap_t. Caps apply to the selected period, not an annual target prorated automatically. Null means unconstrained. Values must be based on your baseline results."
+}

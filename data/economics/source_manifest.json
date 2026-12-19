@@ -1,0 +1,35 @@
+{
+  "180 Lithium Ion Battery(1).xlsx": {
+    "sha256": "acdb220a70897a6d32f463e0606127dad670c35ecf913f26af8f96cf7257a2d2",
+    "size_bytes": 26579
+  },
+  "160 Pumped hydro storage(1).xlsx": {
+    "sha256": "2a60803661090011ad7deb437b49296a34d3c2576210498b21fc0a0ddcece5ce",
+    "size_bytes": 17243
+  },
+  "01 Coal CHP.xlsx": {
+    "sha256": "32feb7228903f829013b8b5ef8ea14de1755be9e31e15c4d535ea428b99773df",
+    "size_bytes": 16368
+  },
+  "22 Utility-scale PV(1).xlsx": {
+    "sha256": "5a590a140534f38ac009b0efcfee370dd32d565c49b8574ab28c79a7b782ec3b",
+    "size_bytes": 25800
+  },
+  "20 Onshore turbines(1).xlsx": {
+    "sha256": "934e02194ea02c52f08a96c225e5051859720407347605783e6fc6e365008907",
+    "size_bytes": 21226
+  },
+  "technology_data_2025_source.csv": {
+    "sha256": "e65b8f48f64e62fb8ba2bd28203a4695d6df82fb27d438eca5271533483ea299",
+    "size_bytes": 283920
+  },
+  "ERO_Annual_Report_2025.pdf": {
+    "sha256": "3fdbee1b4db0927a2e2dbd9cc150acb46abb18217945d33d755d0f85153885b2",
+    "size_bytes": 18986772
+  },
+  "ero_2025_monthly_trade.csv": {
+    "sha256": "1b45137f1d1e91a96b61ae6929ab1c0c543e8a67b974828fa6bc1f50727b40d0",
+    "size_bytes": 538,
+    "source": "ERO Annual Report 2025, p.124, Table 6.26; manual visual transcription"
+  }
+}

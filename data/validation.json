@@ -1,0 +1,17 @@
+{
+  "development_seed": 42,
+  "validation_seed": 104729,
+  "validation_n": 100,
+  "minimum_n": 30,
+  "relative_halfwidth_target": 0.05,
+  "consecutive_checkpoints": 3,
+  "metrics": {
+    "Net_Variable_Cost_MEUR": {"label": "Net cost [million EUR/year]", "absolute_halfwidth": 1.0},
+    "Import_GWh": {"label": "Imports [GWh/year]", "absolute_halfwidth": 1.0},
+    "Unserved_Energy_MWh": {"label": "Unserved energy [MWh/year]", "absolute_halfwidth": 10.0},
+    "Renewable_Curtailment_MWh": {"label": "Curtailment [MWh/year]", "absolute_halfwidth": 1000.0},
+    "Direct_CO2_Mt": {"label": "Direct domestic CO2 [Mt/year]", "absolute_halfwidth": 0.01},
+    "EV_Discharge_GWh": {"label": "V2G discharge [GWh/year]", "absolute_halfwidth": 0.1}
+  },
+  "interpretation": "Illustrative Monte Carlo precision targets declared before sampling; not reliability standards. Student-t intervals are approximate mean intervals for independent annual draws. Zero or constant series do not establish rare-event convergence. Validation uses fresh draws from the same assumed model, not observed-data validation."
+}

@@ -1,0 +1,71 @@
+{
+  "storage_mode": "optimized",
+  "disabled_storage": [],
+  "force_thermal_online_summer": true,
+  "battery": {
+    "charge_efficiency": 0.95,
+    "discharge_efficiency": 0.95,
+    "initial_soc": 0.5,
+    "standing_loss": 0.0,
+    "charging_source": "solar"
+  },
+  "psh": {
+    "charge_efficiency": 0.9,
+    "discharge_efficiency": 0.9,
+    "initial_soc": 0.5,
+    "standing_loss": 0.0,
+    "working_energy_mwh": 300.0,
+    "pump_power_mw": 50.0
+  },
+  "thermal_units": {
+    "Kosova A3": {
+      "start_up_cost": 14597.0,
+      "ramp_limit_up": 0.6,
+      "ramp_limit_down": 0.6,
+      "min_up_time": 6,
+      "min_down_time": 6,
+      "load_following_cost": 2.1995
+    },
+    "Kosova A4": {
+      "start_up_cost": 14597.0,
+      "ramp_limit_up": 0.6,
+      "ramp_limit_down": 0.6,
+      "min_up_time": 6,
+      "min_down_time": 6,
+      "load_following_cost": 2.1995
+    },
+    "Kosova A5": {
+      "start_up_cost": 15260.5,
+      "ramp_limit_up": 0.6,
+      "ramp_limit_down": 0.6,
+      "min_up_time": 6,
+      "min_down_time": 6,
+      "load_following_cost": 2.1226
+    },
+    "Kosova B1": {
+      "start_up_cost": 30521.0,
+      "ramp_limit_up": 0.6,
+      "ramp_limit_down": 0.6,
+      "min_up_time": 6,
+      "min_down_time": 6,
+      "load_following_cost": 1.8396
+    },
+    "Kosova B2": {
+      "start_up_cost": 34502.0,
+      "ramp_limit_up": 0.6,
+      "ramp_limit_down": 0.6,
+      "min_up_time": 6,
+      "min_down_time": 6,
+      "load_following_cost": 1.7329
+    }
+  },
+  "import_energy_cap_mwh": null,
+  "emissions_cap_t": null,
+  "evidence_status": "Fixed installed capacities; optimized BESS and pumped-hydro operation. Efficiencies, initial/terminal SOC and reservoir energy are study assumptions, not calibrated observations. No thermal capacity search.",
+  "renewable_mip_gap": 0.0001,
+  "thermal_units_evidence": "Literature values for old subcritical lignite units, not KEK data. Start-up cost 132.7 EUR per MW of capacity and start = warm-start wear cost 157 USD/MW + other start costs 6.14 USD/MW (NREL 2012, Kumar et al., Tables 1-1 and 1-3, small subcritical coal, 2011 USD at 1.392 USD/EUR) + start-up fuel 6.67 MMBtu/MW (same Table 1-3) valued at the lignite fuel price; real start-up fuel is oil and would cost more. Minimum up and down time 6 h (Hundt et al. 2009, in DIW Data Documentation 68, Table 27, lignite old). Ramp limit 60% of nominal per hour = 1%/min (VDE 2012: 1-2.5%/min, in DIW 68, Table 26; Agora Energiewende 2017, Table 1). Minimum loads are unchanged. Summer weeks with all units forced online have no start-ups. Load-following cost: 3.34 USD per MW of capacity for one load-following cycle (NREL 2012, Table 1-1, small subcritical coal; 2.40 EUR/MW at 1.392 USD/EUR). One cycle is taken as a reduction from maximum to minimum output and back, so the cost per MW of hourly output change is 2.40 x Pmax / (2 x (Pmax - Pmin)) = 1.73-2.20 EUR/MW; the hour of a start or stop is excluded because it carries the start-up cost.",
+  "annual_horizon": {
+    "keep_days": 7,
+    "lookahead_days": 1
+  }
+}

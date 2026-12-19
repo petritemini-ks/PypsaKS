@@ -1,0 +1,6 @@
+Unit,Installed_MW,Net_MW,Min_MW,Max_MW,Planned_interruptions,Unplanned_interruptions,Failures,Total_interruptions,Working_hours
+Kosova A3,200,144,100,130,4,4,4,12,5617
+Kosova A4,200,144,100,130,5,2,0,7,5209
+Kosova A5,210,144,100,135,2,4,1,7,5411
+Kosova B1,339,264,180,260,2,10,5,17,7413
+Kosova B2,339,264,180,260,1,8,5,14,4868

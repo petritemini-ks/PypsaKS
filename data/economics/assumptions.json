@@ -1,0 +1,48 @@
+{
+  "currency": "EUR",
+  "monetary_basis": "2025 benchmark; held constant for 2030 and 2035, not a price forecast",
+  "lignite_fuel_eur_per_mwh_th": 7.9423,
+  "lignite_cost_efficiency": 0.33,
+  "lignite_vom_eur_per_mwh": 4.1005,
+  "wind_vom_eur_per_mwh": 1.9035,
+  "solar_vom_eur_per_mwh": 0.0,
+  "hydro_vom_eur_per_mwh": 1.0,
+  "bess_vom_eur_per_mwh_discharge": 0.0,
+  "psh_vom_eur_per_mwh_discharge": 0.0,
+  "carbon_price_eur_per_t": 0.0,
+  "import_eur_per_mwh": 121.56,
+  "export_eur_per_mwh": 105.31,
+  "export_capacity_mw": 1000.0,
+  "notes": {
+    "lignite": "Generic PyPSA technology-data fuel/efficiency/VOM benchmark, not a measured KEK marginal cost. Efficiency is used only to calculate cost; existing physical parameters and emissions are unchanged.",
+    "wind": "PyPSA technology-data onwind VOM, expressed in 2025 EUR/MWh. The supplied DEA extracts are retained separately and have a different vintage.",
+    "hydro": "Retained baseline 1 EUR/MWh variable-cost assumption. The supplied DIW hydro rows contain FOM, not VOM; no Kosovo plant-specific VOM was supplied.",
+    "solar": "Zero fuel cost; zero VOM assumption. Fixed O&M and investment are not zero and are outside fixed-capacity dispatch optimization.",
+    "storage": "Zero VOM as in supplied DEA battery and pumped-storage sheets. Charging electricity is paid through upstream generation/imports and is not charged twice. Existing lossless schedules are preserved, not replaced by catalogue efficiencies.",
+    "carbon": "No statutory carbon price is asserted. Zero is a study assumption; emissions are reported separately using unchanged baseline factors.",
+    "trade": "ERO Annual Report 2025 section 6.7 pp.123-124: 121.56 EUR/MWh import and 105.31 EUR/MWh export commercial averages, held constant across scenarios. Model prices all trade at these proxies; historical energy-for-energy exchanges are not claimed to generate cash revenue. No hourly historical price series is supplied.",
+    "export_capacity": "1000 MW instantaneous interface retained as a study assumption, not measured NTC. Monthly ERO-based export-energy budgets now limit export opportunity.",
+    "missing_tariffs": "No uniform Kosovo selling tariff verified for all hydro, BESS or PSHP. Do not fill missing tariffs with zero or use legacy feed-in tariffs as generation marginal costs.",
+    "trade_energy": "Monthly total export energy is capped at ERO 2025 Table 6.26 totals, scaled by demand multipliers 1.00/1.02/1.06. A conditional market-access assumption, not measured NTC or an ERO forecast. Imports are endogenous; scaled historical imports are a comparison benchmark, not a constraint.",
+    "storage_fixed": "Annualized storage investment and fixed O&M from the pinned 2025 PyPSA/DEA battery inverter + battery storage rows and DIW PHS rows. Real discount rate 7% is a study assumption; 3% and 10% sensitivities. Fixed capacities make these additive constants; they do not change optimal dispatch. Other technologies capital costs are not included, so this is not total system cost.",
+    "adequacy": "Unserved-demand slack is bounded by the unavoidable hourly deficit under unchanged capacities and the 1000 MW import limit. 10000 EUR/MWh is a study penalty, not an official Kosovo VOLL. Report separately from production and trade costs.",
+    "objective": "Main cases minimise unserved demand first and then net variable operating cost (least-cost dispatch). 'renewable_priority' restores the earlier three-stage order (unserved, renewable use, cost) and is kept as a labelled sensitivity.",
+    "carbon_scenarios": "Carbon price is a scenario, not a random draw: 0 EUR/t in the main cases (no carbon price applies to Kosovo generation today), plus deterministic annual cases at 40 and 75 EUR/t. 75 EUR/t is of the order of the EU allowance price that the EU carbon border adjustment applies to electricity exports from 2026; 40 EUR/t is a midpoint. Study scenarios, not forecasts.",
+    "system_cost": "Total system cost adds annualised investment and fixed O&M to the optimised operating cost. Capacity already installed in 2025 is treated as sunk (fixed O&M only); capacity added after 2025 carries annualised investment at the system discount rate. Unit costs: data/economics/technology_data_2025_source.csv (Danish Energy Agency catalogue and others via PyPSA technology-data)."
+  },
+  "export_energy_policy": "ero_monthly_scaled",
+  "storage_discount_rate": 0.07,
+  "storage_discount_rate_sensitivity": [
+    0.03,
+    0.07,
+    0.1
+  ],
+  "trade_budget_multiplier": 1.0,
+  "unserved_demand_penalty_eur_per_mwh": 10000.0,
+  "main_objective": "adequacy_then_cost",
+  "carbon_price_scenarios_eur_per_t": [
+    40.0,
+    75.0
+  ],
+  "system_discount_rate": 0.07
+}

@@ -1,0 +1,58 @@
+{
+  "reference": "Owens, Miller and Gencer (2022), Energy Advances 1, 984-998, doi:10.1039/D2YA00204C",
+  "scope": "Fixed-capacity Kosovo operational adaptation; not a replication of the paper's greenfield investment optimization.",
+  "participation": [
+    0,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "verification_participation": [
+    0,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "sensitivity_participation": 0.5,
+  "access_cases": {
+    "base": {},
+    "no_work_charging": {
+      "work_access": 0.0
+    },
+    "more_work_charging": {
+      "work_access": 0.5
+    },
+    "lower_power": {
+      "home_charger_kw": 3.7,
+      "work_charger_kw": 7.4
+    },
+    "higher_power": {
+      "home_charger_kw": 11.0,
+      "work_charger_kw": 22.0
+    }
+  },
+  "degradation_eur_per_mwh": [
+    0,
+    5,
+    10,
+    25,
+    50
+  ],
+  "verification_degradation_eur_per_mwh": [
+    10,
+    50
+  ],
+  "injection_locations": [
+    "both",
+    "home",
+    "work"
+  ],
+  "storage_mode": "optimized",
+  "priority": "reliability_then_cost",
+  "cost_mip_gap": 0.001,
+  "evidence_status": "Seasonal fixed-capacity sensitivities; not measured forecasts. Annual dispatch belongs to the main V2G cases, not the sensitivity grid."
+}
